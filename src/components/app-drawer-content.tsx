@@ -9,7 +9,7 @@ import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/components/dashboard/list-row';
 import { Icon } from '@/components/icon';
 import { ThemedText } from '@/components/themed-text';
-import { primaryNav, secondaryNav, type NavItem } from '@/constants/navigation';
+import { portalNav, primaryNav, secondaryNav, type NavItem } from '@/constants/navigation';
 import { Spacing } from '@/constants/theme';
 import { currentUser } from '@/data/demo';
 import { useTheme } from '@/hooks/use-theme';
@@ -24,7 +24,8 @@ export function AppDrawerContent(props: DrawerContentComponentProps) {
     <DrawerItem
       key={item.name}
       label={item.title}
-      focused={pathname === item.href}
+      // Detail pages such as /catalog/orders-service keep their section highlighted.
+      focused={pathname === item.href || (item.href !== '/' && pathname.startsWith(`${item.href}/`))}
       activeTintColor={theme.text}
       inactiveTintColor={theme.textSecondary}
       activeBackgroundColor={theme.backgroundSelected}
@@ -34,6 +35,16 @@ export function AppDrawerContent(props: DrawerContentComponentProps) {
         router.navigate(item.href);
       }}
     />
+  );
+
+  const section = (label: string, items: NavItem[]) => (
+    <View key={label}>
+      <View style={[styles.divider, { backgroundColor: theme.border }]} />
+      <ThemedText type="small" themeColor="textSecondary" style={styles.sectionLabel}>
+        {label}
+      </ThemedText>
+      {items.map(renderItem)}
+    </View>
   );
 
   return (
@@ -50,12 +61,8 @@ export function AppDrawerContent(props: DrawerContentComponentProps) {
 
       {primaryNav.map(renderItem)}
 
-      <View style={[styles.divider, { backgroundColor: theme.border }]} />
-      <ThemedText type="small" themeColor="textSecondary" style={styles.sectionLabel}>
-        More
-      </ThemedText>
-
-      {secondaryNav.map(renderItem)}
+      {section('Developer portal', portalNav)}
+      {section('More', secondaryNav)}
     </DrawerContentScrollView>
   );
 }

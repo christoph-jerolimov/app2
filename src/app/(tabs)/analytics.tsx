@@ -2,10 +2,9 @@ import { StyleSheet, View } from 'react-native';
 
 import { BarChart } from '@/components/dashboard/bar-chart';
 import { Card } from '@/components/dashboard/card';
+import { StatTile } from '@/components/dashboard/stat-tile';
 import { ShareBars } from '@/components/dashboard/share-bars';
 import { Screen } from '@/components/screen';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { monthlyVisitors, trafficSources } from '@/data/demo';
 
@@ -20,12 +19,7 @@ export default function AnalyticsScreen() {
     <Screen>
       <View style={styles.summary}>
         {summary.map((item) => (
-          <ThemedView key={item.label} type="backgroundElement" style={styles.tile}>
-            <ThemedText type="small" themeColor="textSecondary">
-              {item.label}
-            </ThemedText>
-            <ThemedText style={styles.tileValue}>{item.value}</ThemedText>
-          </ThemedView>
+          <StatTile key={item.label} label={item.label} value={item.value} />
         ))}
       </View>
 
@@ -45,17 +39,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Spacing.three,
-  },
-  tile: {
-    flexGrow: 1,
-    flexBasis: 100,
-    borderRadius: Spacing.three,
-    padding: Spacing.three,
-    gap: Spacing.one,
-  },
-  tileValue: {
-    fontSize: 20,
-    lineHeight: 26,
-    fontWeight: 700,
   },
 });

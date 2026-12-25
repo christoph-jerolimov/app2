@@ -6,7 +6,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { AppDrawerContent } from '@/components/app-drawer-content';
-import { secondaryNav } from '@/constants/navigation';
+import { HeaderActions } from '@/components/header-actions';
+import { portalNav, secondaryNav, stackRoutes } from '@/constants/navigation';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 SplashScreen.preventAutoHideAsync();
@@ -18,11 +19,18 @@ export default function RootLayout() {
     <GestureHandlerRootView style={styles.root}>
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
         <AnimatedSplashOverlay />
-        <Drawer drawerContent={(props) => <AppDrawerContent {...props} />}>
+        <Drawer
+          drawerContent={(props) => <AppDrawerContent {...props} />}
+          screenOptions={{ headerRight: () => <HeaderActions /> }}>
           {/* The bottom-navigation screens render their own header. */}
           <Drawer.Screen name="(tabs)" options={{ headerShown: false, title: 'Dashboard' }} />
-          {secondaryNav.map((item) => (
-            <Drawer.Screen key={item.name} name={item.name} options={{ title: item.title }} />
+          {[...portalNav, ...secondaryNav].map((item) => (
+            <Drawer.Screen
+              key={item.name}
+              name={item.name}
+              // Sections with list and detail pages render their own stack header.
+              options={{ title: item.title, headerShown: !stackRoutes.includes(item.name) }}
+            />
           ))}
         </Drawer>
       </ThemeProvider>

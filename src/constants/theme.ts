@@ -17,6 +17,8 @@ export const Colors = {
     border: '#E0E1E6',
     accent: '#257DE0',
     onAccent: '#ffffff',
+    /** Categorical colors: identity only, always shown next to a text label. */
+    series: ['#257DE0', '#F47230', '#00B894', '#F2A600', '#EE7FAC', '#008A17', '#6A4CE2', '#EC4647'],
   },
   dark: {
     text: '#ffffff',
@@ -27,6 +29,7 @@ export const Colors = {
     border: '#2E3135',
     accent: '#338CED',
     onAccent: '#ffffff',
+    series: ['#338CED', '#E76624', '#00A888', '#D28E05', '#E24D8B', '#0AAC23', '#9887EF', '#EB6263'],
   },
 } as const;
 
@@ -41,7 +44,7 @@ export const StatusColors = {
 
 export type StatusTone = keyof typeof StatusColors;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export type ThemeColor = Exclude<keyof typeof Colors.light & keyof typeof Colors.dark, 'series'>;
 
 export const Fonts = Platform.select({
   ios: {
@@ -80,3 +83,9 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+/**
+ * Removes the browser's default focus ring from a text input. Only use it where the
+ * surrounding container shows its own focus style.
+ */
+export const noFocusRing = Platform.select({ web: { outlineStyle: 'none' } as object, default: {} });

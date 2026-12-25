@@ -26,3 +26,17 @@ export const secondaryNav: NavItem[] = [
   { name: 'settings', title: 'Settings', href: '/settings', icon: 'settings' },
   { name: 'help', title: 'Help & support', href: '/help', icon: 'help' },
 ];
+
+/** Developer portal demos, also drawer-only. */
+export const portalNav: NavItem[] = [
+  { name: 'search', title: 'Search', href: '/search', icon: 'search' },
+  { name: 'catalog', title: 'Software catalog', href: '/catalog', icon: 'catalog' },
+  { name: 'self-service', title: 'Self-service', href: '/self-service', icon: 'selfService' },
+  { name: 'notifications', title: 'Notifications', href: '/notifications', icon: 'notifications' },
+  { name: 'chat', title: 'Chat', href: '/chat', icon: 'chat' },
+  { name: 'api-docs', title: 'API docs', href: '/api-docs', icon: 'api' },
+  { name: 'docs', title: 'Tech docs', href: '/docs', icon: 'docs' },
+];
+
+/** Drawer screens that bring their own stack header (list and detail pages). */
+export const stackRoutes = ['catalog', 'self-service', 'docs'];

@@ -14,6 +14,9 @@ export const Colors = {
     backgroundElement: '#F0F0F3',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
+    border: '#E0E1E6',
+    accent: '#257DE0',
+    onAccent: '#ffffff',
   },
   dark: {
     text: '#ffffff',
@@ -21,8 +24,22 @@ export const Colors = {
     backgroundElement: '#212225',
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
+    border: '#2E3135',
+    accent: '#338CED',
+    onAccent: '#ffffff',
   },
 } as const;
+
+/** Status colors are reserved for state and always shown together with a label. */
+export const StatusColors = {
+  good: '#0AAC23',
+  warning: '#FBB315',
+  serious: '#F18A59',
+  critical: '#DC3C3D',
+  neutral: '#8B8D98',
+} as const;
+
+export type StatusTone = keyof typeof StatusColors;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 

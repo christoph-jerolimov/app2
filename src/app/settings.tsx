@@ -5,7 +5,10 @@ import { Card } from '@/components/dashboard/card';
 import { ListRow } from '@/components/dashboard/list-row';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
+import { Button } from '@/components/ui/button';
 import { currentUser } from '@/data/demo';
+import { setThemePreference, useThemePreference } from '@/hooks/theme-preference';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 
 const toggles = [
   { id: 'orders', title: 'New order alerts', subtitle: 'Push notification for every order' },
@@ -23,8 +26,31 @@ export default function SettingsScreen() {
     digest: false,
   });
 
+  const preference = useThemePreference();
+  const dark = useColorScheme() === 'dark';
+
   return (
     <Screen>
+      <Card title="Appearance">
+        <View>
+          <ListRow
+            first
+            title="Dark mode"
+            subtitle={preference ? 'Saved on this device' : 'Following the device setting'}
+            trailing={
+              <Switch
+                accessibilityLabel="Dark mode"
+                value={dark}
+                onValueChange={(value) => setThemePreference(value ? 'dark' : 'light')}
+              />
+            }
+          />
+        </View>
+        {preference && (
+          <Button label="Use device setting" variant="secondary" onPress={() => setThemePreference(null)} />
+        )}
+      </Card>
+
       <Card title="Account">
         <View>
           <ListRow first title="Name" trailing={<ThemedText type="small">{currentUser.name}</ThemedText>} />

@@ -19,6 +19,7 @@ import { Cell, Table, type Column } from '@/components/ui/table';
 import { Spacing } from '@/constants/theme';
 import {
   buildStatusTone,
+  entities,
   getConsumers,
   getDependents,
   getEntity,
@@ -59,6 +60,11 @@ const entityColumns: Column<Entity>[] = [
 ];
 
 const resolve = (names: string[]) => names.map(getEntity).filter((entity) => entity !== undefined);
+
+/** Pre-renders one page per entity for the static web export. */
+export function generateStaticParams() {
+  return entities.map((entity) => ({ name: entity.name }));
+}
 
 export default function EntityScreen() {
   const { name } = useLocalSearchParams<{ name: string }>();

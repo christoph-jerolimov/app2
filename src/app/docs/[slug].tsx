@@ -4,7 +4,12 @@ import { EmptyState } from '@/components/empty-state';
 import { Markdown } from '@/components/markdown';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { getDocPage } from '@/data/docs';
+import { docPages, getDocPage } from '@/data/docs';
+
+/** Pre-renders one page per docs page for the static web export. */
+export function generateStaticParams() {
+  return docPages.map((page) => ({ slug: page.slug }));
+}
 
 export default function DocScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();

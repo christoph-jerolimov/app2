@@ -11,7 +11,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { CodeBlock } from '@/components/ui/code-block';
 import { Spacing, StatusColors } from '@/constants/theme';
-import { getTemplate, type Template } from '@/data/self-service';
+import { getTemplate, templates, type Template } from '@/data/self-service';
 
 function TemplateForm({ template }: { template: Template }) {
   const [data, setData] = useState(template.initialData);
@@ -78,6 +78,11 @@ function TemplateForm({ template }: { template: Template }) {
       </View>
     </>
   );
+}
+
+/** Pre-renders one page per template for the static web export. */
+export function generateStaticParams() {
+  return templates.map((template) => ({ template: template.id }));
 }
 
 export default function TemplateScreen() {
